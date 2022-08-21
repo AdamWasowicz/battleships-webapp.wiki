@@ -10,7 +10,17 @@ npm install
 npm run start
 ```
 BackEnd:
-Używając Visual Studio skompiluj projekt z opcją IIS Express albo opublikuj BackEnd na IIS
+* używając Visual Studio skompiluj projekt z opcją IIS Express albo opublikuj BackEnd na IIS lub w innym miejscu, 
+ważne jest to aby FrontEnd miał dostęp do BackEnd'u.
+* jeżeli BackEnd jest na innym porcie niż 55545 (domyślny) to należy zmienić wartość w pliku webpack.config.js
+```
+new EnvironmentPlugin({
+      
+      REACT_APP_API_URL: process.env.REACT_APP_API_URL != null
+      ? process.env.REACT_APP_API_URL 
+      : 'http://localhost:55545',
+})
+```
 
 ### Docker
 W głównym folderze
