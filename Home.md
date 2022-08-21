@@ -10,7 +10,7 @@ npm install
 npm run start
 ```
 BackEnd:
-Używając Visual Studio skompiluj projekt z opcja IIS Express albo opublikuj BackEnd na IIS
+Używając Visual Studio skompiluj projekt z opcją IIS Express albo opublikuj BackEnd na IIS
 
 ### Docker
 W głównym folderze
