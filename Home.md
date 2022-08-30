@@ -12,8 +12,9 @@ npm run start
 BackEnd:
 * używając Visual Studio skompiluj projekt z opcją IIS Express albo opublikuj BackEnd na IIS lub w innym miejscu, 
 ważne jest to aby FrontEnd miał dostęp do BackEnd'u.
-* jeżeli BackEnd jest na innym porcie niż 55545 (domyślny) to należy zmienić wartość w pliku webpack.config.js
+* jeżeli BackEnd jest na innym porcie niż 55545 (domyślny) to należy zmienić wartość w pliku webpack.config.js lub webpack.config.prod.js w FrontEnd
 ```
+[webpack.config.js, webpack.config.prod.js]
 new EnvironmentPlugin({
       
       REACT_APP_API_URL: process.env.REACT_APP_API_URL != null
@@ -21,11 +22,34 @@ new EnvironmentPlugin({
       : 'http://localhost:55545',
 })
 ```
+### Zmiana adresu API w FrontEnd-Angular:
+```
+#Dla wersji bez dockera
+[environment.ts]
+export const environment = {
+  production: false,
+  API_URL: 'http://localhost:55545'
+};
+
+#Dla wersji z dockerem
+[environment.prod.ts]
+export const environment = {
+  production: true,
+  API_URL: 'http://localhost:8000'
+};
+```
 
 ### Docker
 W głównym folderze
 ```
-docker compose up
+#Wersja react
+docker-compose 'docker-compose-react.yaml' up
+
+#Wersja angular
+docker-compose 'docker-compose-angular.yml' up
+
+#Wersja react + angular
+docker-compose 'docker-compose-both-yml' up
 ```
 
 ## Jak użyć:
